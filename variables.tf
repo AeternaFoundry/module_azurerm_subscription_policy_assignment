@@ -31,6 +31,11 @@ Optional:
             - in (optional)
             - kind (required)
             - not_in (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -68,6 +73,12 @@ EOT
         not_in = optional(list(string))
       }))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
